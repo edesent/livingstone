@@ -71,12 +71,15 @@ export default function Sermons() {
           <ul className="mt-px divide-y divide-rule border-x border-b border-rule">
             {rest.map((s, i) => (
               <li key={s.ref} data-reveal={String(i + 1)}>
-                <a href={church.facebook} className="group flex flex-wrap items-baseline gap-x-6 gap-y-1 p-7 transition-colors hover:bg-stone">
-                  <span className="time w-28 shrink-0 text-[0.72rem] tracking-wide text-gold">{s.ref}</span>
+                <a
+                  href={church.facebook}
+                  className="group flex flex-col gap-1 p-7 transition-colors hover:bg-stone sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-6"
+                >
+                  <span className="time shrink-0 text-[0.72rem] tracking-wide text-gold sm:w-28">{s.ref}</span>
                   <span className="display flex-1 text-2xl text-ink transition-colors group-hover:text-paper">
                     {s.title}
                   </span>
-                  <span className="time text-xs text-muted transition-colors group-hover:text-paper/60">
+                  <span className="time shrink-0 text-xs text-muted transition-colors group-hover:text-paper/60">
                     {s.display}
                   </span>
                 </a>
