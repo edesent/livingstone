@@ -178,8 +178,9 @@ export const events: SpecialEvent[] = [
     title: "Men's Ministry Breakfast",
     start: "2026-12-05",
     endsOn: "2026-12-05",
-    when: "7:00 – 8:30 am, Fellowship Hall",
-    summary: "Breakfast, Bible devotion and prayer. Select Saturdays — ask Pastor Matt for the next date.",
+    when: "7:00 – 8:30 am · date to be confirmed",
+    summary:
+      "Breakfast, Bible devotion and prayer in the Fellowship Hall. Select Saturdays — ask Pastor Matt for the next date.",
   },
 ];
 
