@@ -1,9 +1,11 @@
-# TODO(demo) Church name, Town, State
+# LivingStone Community Church — Marion, Illinois
 
-Website concept for TODO(demo) church name, street address. TODO(demo) pastor.
-Requested through the Small Church Grant (TODO(demo) month year). TODO(demo) what they asked for, in their words.
+Website concept for LivingStone Community Church, 16443 New Dennison Rd, Marion, IL 62959.
+Pastor Matt Cirre. Requested through the Small Church Grant (November 2026). He asked for
+an "Events Calendar, Recent Sermons, SBC Beliefs, 'What Is The Gospel?' / Pastor/Elders,
+& Resources", with a Christmas Eve service and his own first anniversary coming up.
 
-Preview: https://SLUG.elijahdesent.com (hidden from search engines; see "Going live").
+Preview: https://livingstone.elijahdesent.com (hidden from search engines; see "Going live").
 
 ## Read this before editing (for people and AI assistants)
 
@@ -17,36 +19,119 @@ Preview: https://SLUG.elijahdesent.com (hidden from search engines; see "Going l
 - **Fonts are self-hosted** in `src/fonts/` (`bash scripts/get-font.sh "<Family>" <weight>`). Don’t switch to `next/font/google`.
 - **Times are set in the sans** (`.time` class), never in a display serif.
 
+## The concept: their seal, opened out
+
+LivingStone’s own mark is **a cross set into a stone**, ringed by three phrases that
+appear on every flyer they post: **Know Christ · Preach Christ · Glorify Christ.**
+
+Those three verbs turned out to be exactly the three things Pastor Matt asked this site
+to do, so the home page is the seal taken apart — the ring becomes the spine of the
+page, and each verb opens into what he asked for:
+
+| Their verb | What he asked for | Where it lives |
+| --- | --- | --- |
+| **Know Christ** | “What Is The Gospel?”, SBC Beliefs, Resources | `/gospel`, `/beliefs`, `/resources` |
+| **Preach Christ** | Recent Sermons | `/sermons` |
+| **Glorify Christ** | Events Calendar, Christmas Eve | `/calendar`, `/christmas-eve` |
+
+- The seal is **redrawn as vector** in `src/components/Seal.tsx` — same concept and
+  colours as their mark, sharp at any size. It takes a `uid` prop: two copies on one
+  page must have different ids, or the second one renders blank.
+- Colours in `src/app/globals.css` come from their own graphics: gold on near-black,
+  bone-white type, plus the deep maroon of their Evangelism & Prayer Night flyer.
+  Type is Playfair Display (headlines), Cinzel (the carved caps of the seal) and Inter
+  (body and every time).
+- **The calendar at `/calendar` fills itself in** — two months at a time, generated from
+  the service rules and `events[]`, forever. Nobody retypes Sundays.
+- **Events expire by themselves.** Each event has `endsOn`; the pages re-render hourly
+  (`revalidate = 3600` in `layout.tsx`). Keep that line. `/christmas-eve` and
+  `/prayer-initiative` start returning a 404 the day after their event ends.
+- **Forms** post to `/api/form`, which sends to the Slack/Teams webhook in
+  `FORM_WEBHOOK_URL`. Until that env var is set, the form tells people to call the
+  church. Spam defences: signed load-time token, honeypot, rate limit, no links in free text.
+
 ## Where things live
 
 | To change… | Edit |
 | --- | --- |
-| Service times | `services` in `src/lib/site.ts` |
+| Service times | `services` in `src/lib/site.ts` (`nth: [1, 3]` limits the Wednesday prayer night to the 1st and 3rd week) |
 | A special event (drops off by itself after `endsOn`) | `events` in `src/lib/site.ts` |
-| Online giving | `giving.url` in `src/lib/site.ts` |
-| Address, phone, Facebook | `church` in `src/lib/site.ts` |
+| Online giving | `giving.url` in `src/lib/site.ts` — add a Cash App / Givelify / Tithe.ly link and `/give` grows a button on its own |
+| Address, phone, Facebook, YouTube | `church` in `src/lib/site.ts` |
 | Pastor | `pastor` in `src/lib/site.ts` |
+| The three verbs | `creed` in `src/lib/site.ts` |
 | Navigation | `nav` in `src/lib/site.ts` |
+| Sermons | the list at the top of `src/app/sermons/page.tsx` — add each new one to the top and it becomes the featured message |
 | Photos | `public/photos/`. Alt text sits beside each image where it is used |
-
-## How it works
-
-TODO(demo) the concept in two or three bullets: what it is, where it came from in the church’s own material, and which component draws it.
-
-- **Events expire by themselves.** Each event has `endsOn`; the pages re-render hourly (`revalidate = 3600` in `layout.tsx`). Keep that line.
-- **Forms** post to `/api/form`, which sends to the Slack/Teams webhook in `FORM_WEBHOOK_URL`. Until that env var is set, the form tells people to call the church. Spam defences: signed load-time token, honeypot, rate limit, no links in free text.
 
 ## Confirm with the church
 
-TODO(demo) every fact that came from one source only, conflicts between sources, and every blank (service times, phone, giving link, event dates, photos of people who are not identified).
+Pastor Matt’s grant form had no address, no website and no city, and the phone on it is
+an Arizona mobile. Everything below was reconstructed from the church’s own Facebook
+page, its flyers and its Google listing — so it needs his eye.
+
+1. **Service times — one source only.** Sunday School 9:30 am and Worship 10:45 am come
+   from a single “Join Us!” graphic on their Facebook page, and the worship time was
+   partly cut off at the edge of that image (read as 10:45). Google only says
+   “opens 9 AM Sun”.
+2. **Evangelism & Prayer Night — the flyers disagree.** An older one says *every 3rd
+   Wednesday*; the newer one says *1st & 3rd Wednesday*. Both say 6:30 pm. The site
+   follows the newer one (`nth: [1, 3]`).
+3. **The phone number.** The site uses **(928) 853-2057**, the number he gave on the
+   form — but that is his personal mobile, not a church line. YellowPages lists
+   **(618) 889-9834** for the church, unverified. Decide which should be public and set
+   `church.phoneB64` (base64 so scrapers can’t read it: `printf 6188899834 | base64`).
+4. **The photograph.** `public/photos/church-in-snow.jpg` is the only usable photo we
+   could find anywhere, and it came from their Google Maps listing rather than from
+   them. It looks like the right building — white, country, steep gable — but Google
+   listing photos are sometimes of the wrong place. If it is not LivingStone, replace
+   the file and the alt text in `/`, `/visit` and `/christmas-eve`.
+5. **Christmas Eve has no time.** The form said it is coming, not when. Set `when` (or
+   `time24`) on the `christmas-eve` event in `site.ts`.
+6. **The pastor’s anniversary date** is a placeholder of 27 December 2026 — the form
+   said only “Pastor’s 1 year anniversary”. Fix `start` / `endsOn` on that event.
+7. **The Men’s Ministry breakfast date** is a placeholder of 5 December. The standing
+   details (7:00–8:30 am, Fellowship Hall, select Saturdays) are from their own flyer,
+   but the dates change month to month.
+8. **YouTube.** They post sermons to YouTube, but the channel could not be found —
+   `@livingstonecommunitychurch` belongs to a different church, so it was not linked.
+   `church.youtube` is deliberately empty and every “watch” link points to Facebook
+   instead. Add the real channel URL and it also goes into the structured data.
+9. **The Mark sermon summaries.** The two titles and references are theirs, from
+   Facebook. The one-line notes under them were written here from the passages — reword
+   freely.
+10. **Pastor Matt’s bio and photo.** The `/about` paragraph is assembled from his
+    Facebook activity: came at the end of 2025, preaches expositionally through Mark,
+    records Sunday previews from the front seat of his truck. The portrait is a monogram
+    placeholder, because the only picture of him online is a frozen mid-sentence video
+    frame. A real photo would be much better.
+
+**Deliberately left blank** because nothing anywhere supported it: a founding year, the
+size of the congregation, any staff or elders beyond the pastor (he asked for a
+“Pastor/Elders” page — `/about` covers the pastor and is ready for elders when he sends
+names), and a livestream (no evidence they stream, so there is no “Watch Live”).
 
 ## Rules that keep the site honest
 
 - Real church photos only. No stock photos and no AI images.
 - No “Watch live” button unless they really stream.
-- The phone number is stored base64 (`phoneB64`) and assembled in the browser by `src/components/Phone.tsx`. Never type the digits into a page.
+- The phone number is stored base64 (`phoneB64`) and assembled in the browser by
+  `src/components/Phone.tsx`. Never type the digits into a page.
 - No raw email addresses on the site. Link to `/contact`.
+
+## Running it
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+```
 
 ## Going live
 
-Set `NEXT_PUBLIC_SITE_URL` to the real domain in Vercel. That turns off the noindex robots rule and fixes canonicals and JSON-LD in one move. **Delete the two demo-tracking lines in `src/app/layout.tsx`** (the comment and the `demo.js` script) when the church pays or goes live.
+1. Point **LivingstoneChurchOnline.org** (they already own it) at the Vercel project.
+2. Set `NEXT_PUBLIC_SITE_URL` to the real domain in Vercel. That turns off the noindex
+   robots rule and fixes canonicals and JSON-LD in one move.
+3. Set `FORM_WEBHOOK_URL` so the prayer and contact forms actually deliver.
+4. **Delete the two demo-tracking lines in `src/app/layout.tsx`** (the comment and the
+   `demo.js` script).

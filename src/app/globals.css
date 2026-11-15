@@ -1,18 +1,34 @@
 @import "tailwindcss";
 
-/* TODO(demo) colours from THEIR logo, sign, building or old site. */
+/*
+ * Colours taken from the church's own graphics: their seal and their flyers are
+ * gold on near-black with bone-white type, and the Evangelism & Prayer Night
+ * flyer adds a deep maroon. Nothing here is invented.
+ */
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --accent: #444444;
+  --paper: #f7f2e8; /* bone, the flyer headline white warmed down */
+  --ink: #1a1713;
+  --stone: #14120e; /* the dark of their seal */
+  --stone-2: #211d16;
+  --gold: #c9a348;
+  --gold-light: #e8cd86;
+  --maroon: #5c2a2e;
+  --muted: #6b6155;
+  --rule: #ded3c0;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-accent: var(--accent);
-  /* Set by next/font/local variables in layout.tsx */
+  --color-stone: var(--stone);
+  --color-stone-2: var(--stone-2);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-maroon: var(--maroon);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
   --font-display: var(--font-display, ui-serif, Georgia, serif);
+  --font-carved: var(--font-carved, ui-serif, Georgia, serif);
   --font-sans: var(--font-body, ui-sans-serif, system-ui, sans-serif);
 }
 
@@ -25,6 +41,13 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--stone);
 }
 
 /* Custom classes must live in @layer components or Tailwind utilities can't override them. */
@@ -33,6 +56,67 @@ body {
   .time {
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* The carved, letterspaced caps of their seal. Used for eyebrows and the three verbs. */
+  .carved {
+    font-family: var(--font-carved);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+
+  /*
+   * Gold on dark. Kept as a flat colour with a drop-shadow filter — a gold
+   * gradient plus text-shadow turns to mud.
+   */
+  .gold-text {
+    color: var(--gold-light);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+  }
+
+  /* The stone ground: their seal's dark, with a quiet quarried texture. */
+  .stone-ground {
+    background-color: var(--stone);
+    background-image:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(201, 163, 72, 0.22), transparent 70%),
+      radial-gradient(circle at 18% 82%, rgba(201, 163, 72, 0.07), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .rule-gold {
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    height: 1px;
+  }
+
+  /* Text sitting on a photograph: wash underneath AND a shadow on the glyphs. */
+  .on-photo {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+
+  .link-gold {
+    color: var(--gold);
+    text-underline-offset: 4px;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  .link-gold:hover {
+    text-decoration-color: var(--gold);
+  }
+
+  .prose-church p {
+    margin-bottom: 1.1rem;
+  }
+  .prose-church p:last-child {
+    margin-bottom: 0;
   }
 
   /* Scroll reveals. Content is visible without JavaScript. */
