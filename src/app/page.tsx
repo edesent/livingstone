@@ -18,8 +18,10 @@ import { church, creed, mission } from "@/lib/site";
  */
 export default function Home() {
   const next = nextService();
-  const soon = upcoming(4).filter((e) => e.kind === "event");
+  // Reach far enough ahead to catch Christmas Eve, not just the next few Sundays.
+  const soon = upcoming(60).filter((e) => e.kind === "event");
   const christmas = soon.find((e) => e.title === "Christmas Eve Service");
+  const others = soon.filter((e) => e.title !== "Christmas Eve Service").slice(0, 3);
 
   return (
     <>
@@ -112,10 +114,10 @@ export default function Home() {
                 data-reveal={String(i + 1)}
               >
                 <span className="carved text-[0.58rem] text-gold">0{i + 1}</span>
-                <h3 className="display mt-5 text-3xl text-ink transition-colors group-hover:text-paper sm:text-[2rem]">
+                <h3 className="display mt-5 text-[2.1rem] leading-tight text-ink transition-colors group-hover:text-paper sm:text-[2.4rem]">
                   {c.verb}
                 </h3>
-                <p className="mt-4 flex-1 text-[0.97rem] text-muted transition-colors group-hover:text-paper/70">
+                <p className="mt-4 flex-1 text-[1.02rem] text-muted transition-colors group-hover:text-paper/70">
                   {c.line}
                 </p>
                 <span className="carved mt-7 text-[0.6rem] text-maroon transition-colors group-hover:text-gold">
@@ -228,15 +230,13 @@ export default function Home() {
           )}
 
           <div className="mt-px grid gap-px bg-rule sm:grid-cols-3">
-            {soon
-              .filter((e) => e.title !== "Christmas Eve Service")
-              .map((e, i) => (
-                <div key={e.title} className="bg-paper p-8" data-reveal={String(i + 2)}>
-                  <p className="time text-[0.68rem] tracking-wide text-maroon">{e.when ?? fmtTime(e.time24)}</p>
-                  <h3 className="display mt-3 text-2xl text-ink">{e.title}</h3>
-                  <p className="mt-3 text-sm text-muted">{e.note}</p>
-                </div>
-              ))}
+            {others.map((e, i) => (
+              <div key={e.title} className="bg-paper p-8" data-reveal={String(i + 2)}>
+                <p className="time text-[0.68rem] tracking-wide text-maroon">{e.when ?? fmtTime(e.time24)}</p>
+                <h3 className="display mt-3 text-2xl text-ink">{e.title}</h3>
+                <p className="mt-3 text-sm text-muted">{e.note}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

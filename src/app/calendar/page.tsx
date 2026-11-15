@@ -90,6 +90,10 @@ function Month({ ym, today }: { ym: string; today: string }) {
             </div>
           );
         })}
+        {/* Square off the last row so the month ends on a clean edge. */}
+        {Array.from({ length: (7 - ((pad + days) % 7)) % 7 }).map((_, i) => (
+          <div key={`tail-${i}`} className="bg-paper/40" />
+        ))}
       </div>
     </div>
   );
@@ -140,9 +144,9 @@ export default function Calendar() {
             {next.map((e, i) => (
               <li
                 key={`${e.date}-${e.title}-${i}`}
-                className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-5"
+                className="flex flex-col gap-1 py-5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-6"
               >
-                <span className="time w-36 shrink-0 text-sm text-gold">
+                <span className="time shrink-0 text-sm text-gold sm:w-36">
                   {fmtDay(e.date, { weekday: "short", month: "short", day: "numeric" })}
                 </span>
                 <span className="flex-1">
@@ -155,7 +159,7 @@ export default function Calendar() {
                   </span>
                   {e.note && <span className="mt-1 block text-sm text-paper/50">{e.note}</span>}
                 </span>
-                <span className="time text-sm text-paper/60">{e.when ?? fmtTime(e.time24)}</span>
+                <span className="time shrink-0 text-sm text-paper/60">{e.when ?? fmtTime(e.time24)}</span>
               </li>
             ))}
           </ul>
