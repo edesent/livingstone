@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
+import { ChatWidget } from "@/tools/live-chat/chat-widget";
 import { church, isDemo, pastor, siteUrl } from "@/lib/site";
 import "./globals.css";
 
