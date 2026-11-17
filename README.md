@@ -83,7 +83,9 @@ page, its flyers and its Google listing — so it needs his eye.
    the playground), `sanctuary.jpg` (the room from behind the pulpit) and
    `pastor-matt-family.jpg` (Matt, his wife and daughter at the Easter backdrop). The two
    building photos were dusk/low-light shots, brightened with ChatGPT — exposure only,
-   nothing added. The untouched originals are in `photo-sources/`. The AI-styled “Join
+   nothing added. `hero-sunset.jpg` (home page hero and link preview) is the same exterior
+   photo relit by ChatGPT with a sunset sky: the building is real, the sky is not. Eli asked
+   for it; swap in a real sunset photo if the church ever takes one. The untouched originals are in `photo-sources/`. The AI-styled “Join
    Us!” graphic is deliberately not used on the site. His wife and daughter are not named
    anywhere because we do not have their names.
 5. **Christmas Eve has no time.** The form said it is coming, not when. Set `when` (or

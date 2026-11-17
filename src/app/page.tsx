@@ -26,10 +26,21 @@ export default function Home() {
   return (
     <>
       {/* ——— Hero: the seal ——— */}
-      <section className="stone-ground relative overflow-hidden">
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 pb-20 pt-16 text-center sm:px-6 sm:pb-24 sm:pt-20">
+      <section className="relative overflow-hidden bg-stone">
+        {/* Their own building at sunset, fading down into the stone. The seal sits on the seam. */}
+        <div className="relative h-[17rem] sm:h-[28rem] lg:h-[34rem]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/photos/hero-sunset.jpg"
+            alt="LivingStone Community Church at sunset: the white church building with its steps and ramp, the playground beside it, and a gold and blue evening sky behind the bare trees"
+            className="h-full w-full object-cover object-[50%_70%]"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-stone" />
+        </div>
+        <div className="relative mx-auto -mt-20 flex max-w-5xl flex-col items-center px-5 pb-20 text-center sm:-mt-28 sm:px-6 sm:pb-24">
           <div data-reveal="0">
-            <Seal uid="hero" className="h-44 w-44 sm:h-56 sm:w-56" />
+            <Seal uid="hero" className="h-36 w-36 drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)] sm:h-52 sm:w-52" />
           </div>
 
           <h1 className="mt-9 font-[family-name:var(--font-carved)] text-[2.1rem] font-bold leading-[1.05] tracking-[0.06em] text-paper sm:text-6xl">
