@@ -58,7 +58,7 @@ page, and each verb opens into what he asked for:
 | A special event (drops off by itself after `endsOn`) | `events` in `src/lib/site.ts` |
 | Online giving | `giving.url` in `src/lib/site.ts` — add a Cash App / Givelify / Tithe.ly link and `/give` grows a button on its own |
 | Address, phone, Facebook, YouTube | `church` in `src/lib/site.ts` |
-| Pastor | `pastor` in `src/lib/site.ts` |
+| Pastor (name, photo) | `pastor` in `src/lib/site.ts`; the home-page paragraph is in the “The pastor” section of `src/app/page.tsx` |
 | The three verbs | `creed` in `src/lib/site.ts` |
 | Navigation | `nav` in `src/lib/site.ts` |
 | Sermons | the list at the top of `src/app/sermons/page.tsx` — add each new one to the top and it becomes the featured message |
@@ -70,10 +70,8 @@ Pastor Matt’s grant form had no address, no website and no city, and the phone
 an Arizona mobile. Everything below was reconstructed from the church’s own Facebook
 page, its flyers and its Google listing — so it needs his eye.
 
-1. **Service times — one source only.** Sunday School 9:30 am and Worship 10:45 am come
-   from a single “Join Us!” graphic on their Facebook page, and the worship time was
-   partly cut off at the edge of that image (read as 10:45). Google only says
-   “opens 9 AM Sun”.
+1. **Service times — confirmed.** Sunday School 9:30 am and Worship 10:45 am are on the
+   full “Join Us!” graphic Pastor Matt sent on 17 Nov 2026.
 2. **Evangelism & Prayer Night — the flyers disagree.** An older one says *every 3rd
    Wednesday*; the newer one says *1st & 3rd Wednesday*. Both say 6:30 pm. The site
    follows the newer one (`nth: [1, 3]`).
@@ -81,11 +79,13 @@ page, its flyers and its Google listing — so it needs his eye.
    form — but that is his personal mobile, not a church line. YellowPages lists
    **(618) 889-9834** for the church, unverified. Decide which should be public and set
    `church.phoneB64` (base64 so scrapers can’t read it: `printf 6188899834 | base64`).
-4. **The photograph.** `public/photos/church-in-snow.jpg` is the only usable photo we
-   could find anywhere, and it came from their Google Maps listing rather than from
-   them. It looks like the right building — white, country, steep gable — but Google
-   listing photos are sometimes of the wrong place. If it is not LivingStone, replace
-   the file and the alt text in `/`, `/visit` and `/christmas-eve`.
+4. **The photographs are his own** (sent 17 Nov 2026): `building.jpg` (the outside, with
+   the playground), `sanctuary.jpg` (the room from behind the pulpit) and
+   `pastor-matt-family.jpg` (Matt, his wife and daughter at the Easter backdrop). The two
+   building photos were dusk/low-light shots, brightened with ChatGPT — exposure only,
+   nothing added. The untouched originals are in `photo-sources/`. The AI-styled “Join
+   Us!” graphic is deliberately not used on the site. His wife and daughter are not named
+   anywhere because we do not have their names.
 5. **Christmas Eve has no time.** The form said it is coming, not when. Set `when` (or
    `time24`) on the `christmas-eve` event in `site.ts`.
 6. **The pastor’s anniversary date** is a placeholder of 27 December 2026 — the form
@@ -100,11 +100,9 @@ page, its flyers and its Google listing — so it needs his eye.
 9. **The Mark sermon summaries.** The two titles and references are theirs, from
    Facebook. The one-line notes under them were written here from the passages — reword
    freely.
-10. **Pastor Matt’s bio and photo.** The `/about` paragraph is assembled from his
+10. **Pastor Matt’s bio.** The paragraphs on `/` and `/about` are assembled from his
     Facebook activity: came at the end of 2025, preaches expositionally through Mark,
-    records Sunday previews from the front seat of his truck. The portrait is a monogram
-    placeholder, because the only picture of him online is a frozen mid-sentence video
-    frame. A real photo would be much better.
+    records Sunday previews from the front seat of his truck. He should reword freely.
 
 **Deliberately left blank** because nothing anywhere supported it: a founding year, the
 size of the congregation, any staff or elders beyond the pastor (he asked for a

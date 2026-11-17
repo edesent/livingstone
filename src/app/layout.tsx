@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: church.name,
     title: church.name,
     description,
-    images: ["/photos/church-in-snow.jpg"],
+    images: ["/photos/building.jpg"],
   },
   twitter: { card: "summary_large_image" },
   robots: isDemo ? { index: false, follow: false } : undefined,

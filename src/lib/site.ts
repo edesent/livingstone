@@ -50,6 +50,10 @@ export const pastor = {
   name: "Matt Cirre",
   title: "Pastor",
   styled: "Pastor",
+  /** His own photo: Matt with his wife and daughter at the church's Easter backdrop. */
+  photo: "/photos/pastor-matt-family.jpg",
+  photoAlt:
+    "Pastor Matt Cirre holding his young daughter, standing beside his wife in front of the church’s hand-lettered “He is Risen” Easter banner",
 };
 
 /** Their mission statement, word for word from the Facebook intro. */

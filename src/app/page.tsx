@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Seal from "@/components/Seal";
 import { fmtTime, nextService, relativeDay, upcoming } from "@/lib/schedule";
-import { church, creed, mission } from "@/lib/site";
+import { church, creed, mission, pastor } from "@/lib/site";
 
 /**
  * The concept: their own seal, opened out.
@@ -131,6 +131,14 @@ export default function Home() {
 
       {/* ——— Preach Christ: the series they are in right now ——— */}
       <section className="stone-ground">
+        {/* The room, seen from where the preaching happens: the open Bible on the pulpit. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/photos/sanctuary.jpg"
+          alt="The sanctuary at LivingStone seen from behind the pulpit: an open Bible on the wooden pulpit, rows of grey chairs, wood-panelled walls and a wooden cross at the back of the room"
+          className="h-64 w-full object-cover object-[50%_50%] sm:h-[30rem]"
+          loading="lazy"
+        />
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
             <div data-reveal="0">
@@ -186,6 +194,52 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ——— The pastor ——— */}
+      <section className="border-b border-rule bg-paper">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:px-6 sm:py-28 md:grid-cols-[0.85fr_1fr] md:gap-16">
+          <div data-reveal="0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={pastor.photo}
+              alt={pastor.photoAlt}
+              className="w-full border border-rule"
+              width={1215}
+              height={1620}
+              loading="lazy"
+            />
+          </div>
+          <div data-reveal="1">
+            <p className="carved text-[0.6rem] text-muted">Our pastor</p>
+            <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
+              {pastor.title} {pastor.name}
+            </h2>
+            <div className="prose-church mt-7 max-w-xl text-lg text-muted">
+              <p>
+                Pastor Matt came to LivingStone at the end of 2025, and he and his family have made this church
+                their home. He preaches straight through the Bible a passage at a time — we are in the Gospel
+                of Mark right now.
+              </p>
+              <p>
+                He is serious about two things in particular: that this would be a praying church, and that
+                the people around us who do not know Christ would hear the Gospel. Come on a Sunday and say
+                hello — he would be glad to meet you.
+              </p>
+            </div>
+            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-4">
+              <Link
+                href="/about"
+                className="carved inline-block bg-stone px-7 py-3.5 text-[0.63rem] text-paper transition-colors hover:bg-maroon"
+              >
+                About our church
+              </Link>
+              <Link href="/contact" className="carved self-center text-[0.62rem] text-maroon hover:text-gold">
+                Get in touch with Pastor Matt →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ——— Glorify Christ: what is coming up ——— */}
       <section className="bg-paper">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
@@ -220,8 +274,8 @@ export default function Home() {
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/photos/church-in-snow.jpg"
-                  alt="The white country church building on New Dennison Road on a clear winter morning, snow across the gravel lot and bare trees behind it"
+                  src="/photos/building.jpg"
+                  alt="The LivingStone Community Church building: a white single-storey church with steps and a ramp up to its door, the fenced playground beside it and the church sign out by the road"
                   className="h-64 w-full object-cover md:h-full"
                   loading="lazy"
                 />

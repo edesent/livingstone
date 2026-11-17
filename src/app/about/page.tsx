@@ -29,7 +29,7 @@ export default function About() {
           <div className="prose-church text-lg text-muted" data-reveal="0">
             <p>
               LivingStone is not a big church, and we are not trying to pretend otherwise. We are a group of
-              families out past the edge of {church.city}, in a white building with a gravel lot, who gather
+              families out past the edge of {church.city}, in a white building with a playground beside it, who gather
               every Sunday because we believe the God who made us has spoken and is worth listening to.
             </p>
             <p>
@@ -82,10 +82,16 @@ export default function About() {
       {/* The pastor */}
       <section className="border-t border-rule bg-paper">
         <div className="mx-auto max-w-4xl px-5 py-20 sm:px-6 sm:py-24">
-          <div className="grid gap-10 sm:grid-cols-[auto_1fr]" data-reveal="0">
-            <div className="flex h-36 w-36 items-center justify-center border border-rule bg-stone">
-              <span className="display text-5xl text-gold">MC</span>
-            </div>
+          <div className="grid gap-10 sm:grid-cols-[15rem_1fr]" data-reveal="0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={pastor.photo}
+              alt={pastor.photoAlt}
+              className="w-full max-w-xs border border-rule"
+              width={1215}
+              height={1620}
+              loading="lazy"
+            />
             <div>
               <p className="carved text-[0.58rem] text-muted">Our pastor</p>
               <h2 className="display mt-3 text-4xl text-ink">

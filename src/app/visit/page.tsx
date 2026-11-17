@@ -30,8 +30,8 @@ export default function Visit() {
       <section className="grid md:grid-cols-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/photos/church-in-snow.jpg"
-          alt="The white country church building on New Dennison Road on a clear winter morning, with its white double doors, snow on the ground and bare trees behind"
+          src="/photos/building.jpg"
+          alt="The LivingStone Community Church building: a white single-storey church with steps and a ramp up to its door, the fenced playground beside it and the church sign out by the road"
           className="h-72 w-full object-cover md:h-full"
         />
         <div className="bg-paper px-6 py-14 sm:px-12">
