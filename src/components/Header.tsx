@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Seal from "@/components/Seal";
+import { VisitButton } from "@/components/VisitDialog";
 import { church, nav } from "@/lib/site";
 
 export default function Header() {
@@ -48,12 +49,11 @@ export default function Header() {
             ))}
           </nav>
 
-          <Link
-            href="/visit"
+          <VisitButton
             className="ml-auto hidden shrink-0 border border-gold/70 px-4 py-2 font-[family-name:var(--font-carved)] text-[0.62rem] font-semibold tracking-[0.18em] text-gold transition-colors hover:bg-gold hover:text-stone lg:ml-5 lg:block"
           >
             PLAN A VISIT
-          </Link>
+          </VisitButton>
 
           <button
             type="button"
@@ -103,6 +103,12 @@ export default function Header() {
                 {n.label}
               </Link>
             ))}
+            <VisitButton
+              onClick={() => setOpen(false)}
+              className="carved mt-7 w-full border border-gold bg-gold px-6 py-4 text-[0.65rem] text-stone"
+            >
+              Plan a visit
+            </VisitButton>
             <div className="mt-8 text-sm text-paper/60">
               <p className="time">
                 {church.streetNumber} {church.street}

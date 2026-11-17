@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { VisitButton } from "@/components/VisitDialog";
 import { church } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -106,12 +107,11 @@ export default function Sermons() {
             <p className="mx-auto mt-4 max-w-lg text-muted">
               Sunday School at 9:30, worship at 10:45, every Sunday on New Dennison Road.
             </p>
-            <Link
-              href="/visit"
+            <VisitButton
               className="carved mt-7 inline-block border border-stone px-7 py-3.5 text-[0.62rem] text-stone transition-colors hover:bg-stone hover:text-paper"
             >
               Plan a visit
-            </Link>
+            </VisitButton>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import Phone from "@/components/Phone";
+import { VisitButton } from "@/components/VisitDialog";
 import { nowInChurch } from "@/lib/schedule";
 import { church, events } from "@/lib/site";
 
@@ -105,12 +106,11 @@ export default function ChristmasEve() {
             <p className="text-muted">
               Christmas Eve is one night. We are here every Sunday — School at 9:30, worship at 10:45.
             </p>
-            <Link
-              href="/visit"
+            <VisitButton
               className="carved mt-6 inline-block bg-stone px-8 py-4 text-[0.65rem] text-paper transition-colors hover:bg-maroon"
             >
               Plan a visit
-            </Link>
+            </VisitButton>
           </div>
         </div>
       </section>

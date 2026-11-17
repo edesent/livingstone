@@ -141,3 +141,100 @@ export function ContactForm() {
     </form>
   );
 }
+
+export function VisitForm() {
+  const { submit, status, error } = useForm("visit");
+
+  if (status === "sent")
+    return (
+      <Sent>
+        Your visit is planned. Pastor Matt and the LivingStone family look forward to welcoming you.
+      </Sent>
+    );
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        submit(Object.fromEntries(f.entries()));
+      }}
+      className="space-y-5"
+    >
+      <div>
+        <label className={label} htmlFor="v-name">
+          Your name
+        </label>
+        <input id="v-name" name="name" required className={field} autoComplete="name" />
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label className={label} htmlFor="v-email">
+            Email
+          </label>
+          <input id="v-email" name="email" type="email" className={field} autoComplete="email" />
+        </div>
+        <div>
+          <label className={label} htmlFor="v-phone">
+            Phone
+          </label>
+          <input id="v-phone" name="phone" type="tel" className={field} autoComplete="tel" />
+        </div>
+      </div>
+      <p className="-mt-2 text-sm text-muted">Please leave at least one way for us to reach you.</p>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label className={label} htmlFor="v-service">
+            Which gathering?
+          </label>
+          <select id="v-service" name="service" required className={field} defaultValue="Worship Service — 10:45 AM">
+            <option>Sunday School — 9:30 AM</option>
+            <option>Worship Service — 10:45 AM</option>
+            <option>Both Sunday gatherings</option>
+            <option>I’m not sure yet</option>
+          </select>
+        </div>
+        <div>
+          <label className={label} htmlFor="v-party">
+            Number coming
+          </label>
+          <select id="v-party" name="partySize" required className={field} defaultValue="1">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((count) => (
+              <option key={count} value={count}>
+                {count}{count === 8 ? "+" : ""}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div>
+        <label className={label} htmlFor="v-children">
+          Children coming? (optional)
+        </label>
+        <input
+          id="v-children"
+          name="children"
+          className={field}
+          placeholder="For example: two children, ages 4 and 8"
+        />
+      </div>
+      <div>
+        <label className={label} htmlFor="v-notes">
+          Anything we can help with? (optional)
+        </label>
+        <textarea
+          id="v-notes"
+          name="notes"
+          rows={3}
+          className={field}
+          placeholder="Accessibility, questions, or anything you’d like us to know"
+        />
+      </div>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      {error && <p className="text-sm text-maroon">{error}</p>}
+      <button type="submit" disabled={status === "sending"} className={button}>
+        {status === "sending" ? "Sending…" : "Plan my visit"}
+      </button>
+    </form>
+  );
+}

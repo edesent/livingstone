@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Seal from "@/components/Seal";
+import { VisitButton } from "@/components/VisitDialog";
 
 export const metadata: Metadata = {
   title: "What is the Gospel?",
@@ -92,12 +93,11 @@ export default function Gospel() {
             >
               Talk to someone
             </Link>
-            <Link
-              href="/visit"
+            <VisitButton
               className="carved w-full border border-paper/35 px-8 py-4 text-[0.65rem] text-paper transition-colors hover:border-gold hover:text-gold sm:w-auto"
             >
               Come on Sunday
-            </Link>
+            </VisitButton>
           </div>
           <p className="mt-10 text-sm text-paper/50">
             Want to read further?{" "}

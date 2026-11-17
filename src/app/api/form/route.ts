@@ -1,15 +1,16 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { church } from "@/lib/site";
+import { liveChatConfig } from "@/tools/live-chat/config";
 
 /**
- * One endpoint for every form on the site: prayer requests and contact.
+ * One endpoint for every form on the site: prayer requests, contact, and visits.
  * Add a kind (e.g. "pantry", "ride") by writing another *Message() function
  * below and a branch in POST.
  *
- * Messages go to FORM_WEBHOOK_URL — a Slack (or Teams) incoming webhook — so
- * they reach the pastor's phone in seconds. Until that is set the endpoint
- * answers 503 and the form honestly tells people to call the church.
+ * Prayer and contact messages use FORM_WEBHOOK_URL. Visit requests use the
+ * church's WBC Chat connection so they reach the same Slack destination as
+ * live chat.
  *
  * Spam defences: a signed load-time token (GET) that must be at least 3
  * seconds old, a honeypot field, a per-IP rate limit, an allowlist of fields,
@@ -20,7 +21,7 @@ import { church } from "@/lib/site";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECRET = process.env.FORM_SECRET || process.env.FORM_WEBHOOK_URL || "";
+const SECRET = process.env.FORM_SECRET || process.env.FORM_WEBHOOK_URL || liveChatConfig.chatKey;
 const MIN_FILL_MS = 3000;
 const MAX_AGE_MS = 1000 * 60 * 60 * 6;
 
@@ -121,6 +122,34 @@ function contactMessage(b: Body) {
   };
 }
 
+function visitMessage(b: Body) {
+  const name = clean(b.name, 80);
+  const email = clean(b.email, 120);
+  const phone = clean(b.phone, 40);
+  const service = clean(b.service, 80);
+  const partySize = clean(b.partySize, 3);
+  const children = clean(b.children, 300);
+  const notes = clean(b.notes, 1000);
+  if (name.split(/\s+/).filter(Boolean).length < 2)
+    return { error: "Please give your first and last name." };
+  if (!email && !phone) return { error: "Leave an email or phone so we can confirm your visit." };
+  if (!okEmail(email)) return { error: "That email address does not look right." };
+  if (!service || !partySize) return { error: "Please choose a gathering and party size." };
+  if ([name, service, children, notes].some(hasLink) || badContact(phone)) return { spam: true };
+
+  const contact = [email, phone].filter(Boolean).join(" · ");
+  const message = [
+    `*Gathering:* ${service}`,
+    `*Number coming:* ${partySize}`,
+    children && `*Children:* ${children}`,
+    notes && `*Questions or needs:* ${notes}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return { name, contact, message };
+}
+
 export async function POST(request: Request) {
   const raw = await request.text();
   if (raw.length > 12_000) return NextResponse.json({ error: "Too long." }, { status: 413 });
@@ -143,10 +172,39 @@ export async function POST(request: Request) {
       ? prayerMessage(body)
       : body.kind === "contact"
         ? contactMessage(body)
-        : null;
+        : body.kind === "visit"
+          ? visitMessage(body)
+          : null;
   if (!built) return NextResponse.json({ error: "Unknown form." }, { status: 400 });
   if ("spam" in built) return fake();
   if ("error" in built) return NextResponse.json({ error: built.error }, { status: 400 });
+
+  if (body.kind === "visit" && "name" in built && "contact" in built && "message" in built) {
+    try {
+      const res = await fetch(`${liveChatConfig.chatApi}/api/chat/contact-form`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          apiKey: liveChatConfig.chatKey,
+          subject: `⛪ Plan a Visit — ${church.short} website`,
+          name: built.name,
+          contact: built.contact,
+          message: built.message,
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch {
+      return NextResponse.json(
+        { error: "We couldn’t send that just now. Please call the church instead." },
+        { status: 502 },
+      );
+    }
+    return NextResponse.json({ ok: true });
+  }
+
+  if (!("text" in built)) {
+    return NextResponse.json({ error: "Unknown form." }, { status: 400 });
+  }
 
   const webhook = process.env.FORM_WEBHOOK_URL;
   if (!webhook) {

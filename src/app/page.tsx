@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Seal from "@/components/Seal";
+import { VisitButton } from "@/components/VisitDialog";
 import { fmtTime, nextService, relativeDay, upcoming } from "@/lib/schedule";
 import { church, creed, mission, pastor } from "@/lib/site";
 
@@ -60,12 +61,11 @@ export default function Home() {
           </p>
 
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
-            <Link
-              href="/visit"
+            <VisitButton
               className="carved w-full bg-gold px-8 py-4 text-[0.68rem] text-stone transition-colors hover:bg-gold-light sm:w-auto"
             >
               Plan a visit
-            </Link>
+            </VisitButton>
             <Link
               href="/gospel"
               className="carved w-full border border-paper/35 px-8 py-4 text-[0.68rem] text-paper transition-colors hover:border-gold hover:text-gold sm:w-auto"
@@ -337,12 +337,11 @@ export default function Home() {
           <p className="time mt-10 text-muted">
             {church.streetNumber} {church.street}, {church.city}, {church.stateCode} {church.zip}
           </p>
-          <Link
-            href="/visit"
+          <VisitButton
             className="carved mt-7 inline-block bg-stone px-8 py-4 text-[0.65rem] text-paper transition-colors hover:bg-maroon"
           >
             Plan your visit
-          </Link>
+          </VisitButton>
         </div>
       </section>
     </>
