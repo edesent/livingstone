@@ -1,0 +1,20 @@
+/* Live Chat Connect button — default look; pass a className to restyle. */
+
+.ct-connect-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--ct-accent, #cda470);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.ct-connect-button:hover {
+  background: var(--ct-accent-deep, #b98b4e);
+}
