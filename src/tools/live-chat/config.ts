@@ -5,7 +5,7 @@ export const liveChatConfig = {
   // WBC Chat backend — leave as-is; set chatKey to THIS church's key.
   // Get a key: https://www.elijahdesent.com/website-chat-for-churches
   chatApi: "https://slackwebsitechat.vercel.app",
-  chatKey: "wbc_5192893c419d4a753ae0cf380ee11a4e3827b7d7c325761f",
+  chatKey: "",
 
   // Where the Connect button sends visitors if the chat widget hasn't loaded
   // yet (a contact page, plan-a-visit page, etc.).
