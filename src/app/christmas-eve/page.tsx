@@ -36,8 +36,8 @@ export default function ChristmasEve() {
       <section className="grid md:grid-cols-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/photos/building.jpg"
-          alt="The LivingStone Community Church building: a white single-storey church with steps and a ramp up to its door, the fenced playground beside it and the church sign out by the road"
+          src="/photos/building-snow.jpg"
+          alt="The LivingStone Community Church building covered in snow under a clear blue sky"
           className="h-72 w-full object-cover md:h-full"
         />
         <div className="stone-ground flex flex-col justify-center px-6 py-14 text-paper sm:px-12">
