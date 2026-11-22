@@ -285,9 +285,9 @@ export default function Home() {
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/photos/building.jpg"
-                  alt="The LivingStone Community Church building: a white single-storey church with steps and a ramp up to its door, the fenced playground beside it and the church sign out by the road"
-                  className="h-64 w-full object-cover md:h-full"
+                  src="/photos/building-snow.jpg"
+                  alt="The LivingStone Community Church building covered in snow under a clear blue sky"
+                  className="h-64 w-full object-cover object-[50%_35%] md:h-full"
                   loading="lazy"
                 />
               </div>
