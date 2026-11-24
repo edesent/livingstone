@@ -61,7 +61,7 @@ page, and each verb opens into what he asked for:
 | Pastor (name, photo) | `pastor` in `src/lib/site.ts`; the home-page paragraph is in the “The pastor” section of `src/app/page.tsx` |
 | The three verbs | `creed` in `src/lib/site.ts` |
 | Navigation | `nav` in `src/lib/site.ts` |
-| Sermons | the list at the top of `src/app/sermons/page.tsx` — add each new one to the top and it becomes the featured message |
+| Sermons and livestream | YouTube channel details in `church` inside `src/lib/site.ts`; `/sermons` updates automatically from the official feed |
 | Photos | `public/photos/`. Alt text sits beside each image where it is used |
 
 ## Confirm with the church
@@ -96,10 +96,10 @@ page, its flyers and its Google listing — so it needs his eye.
 7. **The Men’s Ministry breakfast date** is a placeholder of 5 December. The standing
    details (7:00–8:30 am, Fellowship Hall, select Saturdays) are from their own flyer,
    but the dates change month to month.
-8. **YouTube.** They post sermons to YouTube, but the channel could not be found —
-   `@livingstonecommunitychurch` belongs to a different church, so it was not linked.
-   `church.youtube` is deliberately empty and every “watch” link points to Facebook
-   instead. Add the real channel URL and it also goes into the structured data.
+8. **YouTube — confirmed.** Eli supplied `@livingstonecommunitychurch618` on 24 Nov
+   2026. Its channel id is `UCWpG4kpllXWsKi1Mr4HA2Fg`; the channel name and sermon
+   details match LivingStone in Marion. `/sermons` checks the channel for a live
+   broadcast and fills its sermon archive from the public YouTube feed automatically.
 9. **The Mark sermon summaries.** The two titles and references are theirs, from
    Facebook. The one-line notes under them were written here from the passages — reword
    freely.
@@ -110,12 +110,14 @@ page, its flyers and its Google listing — so it needs his eye.
 **Deliberately left blank** because nothing anywhere supported it: a founding year, the
 size of the congregation, any staff or elders beyond the pastor (he asked for a
 “Pastor/Elders” page — `/about` covers the pastor and is ready for elders when he sends
-names), and a livestream (no evidence they stream, so there is no “Watch Live”).
+names). Livestream support is now limited to verified YouTube broadcasts: the page
+shows a live player only when YouTube reports a genuine active stream.
 
 ## Rules that keep the site honest
 
 - Real church photos only. No stock photos and no AI images.
-- No “Watch live” button unless they really stream.
+- Never label a prerecorded upload as live. The live player requires YouTube’s active
+  HLS signal and otherwise shows the honest offline state.
 - The phone number is stored base64 (`phoneB64`) and assembled in the browser by
   `src/components/Phone.tsx`. Never type the digits into a page.
 - No raw email addresses on the site. Link to `/contact`.

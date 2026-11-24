@@ -1,116 +1,121 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import SermonLibrary from "@/components/SermonLibrary";
 import { VisitButton } from "@/components/VisitDialog";
 import { church } from "@/lib/site";
+import { getLiveStatus, getSermons } from "@/lib/youtube";
 
 export const metadata: Metadata = {
-  title: "Sermons",
-  description: `Recent messages from ${church.name} — currently working through the Gospel of Mark.`,
+  title: "Sermons & Livestream",
+  description: `Watch recent sermons and the livestream from ${church.name}.`,
 };
 
-/**
- * The two most recent messages we could confirm from the church's own Facebook
- * posts. Add each new one to the top after Sunday; the newest becomes the
- * featured message automatically.
- */
-const sermons = [
-  {
-    ref: "Mark 11:27–33",
-    title: "By What Authority?",
-    date: "2026-11-15",
-    display: "Sunday 15 November 2026",
-    note: "The chief priests want to know who gave Jesus the right. He answers their question with a question.",
-  },
-  {
-    ref: "Mark 11:12–26",
-    title: "The Wrath of Jesus",
-    date: "2026-11-08",
-    display: "Sunday 8 November 2026",
-    note: "The fig tree and the temple. What Jesus does when worship has gone rotten.",
-  },
-];
+export const dynamic = "force-dynamic";
 
-export default function Sermons() {
-  const [latest, ...rest] = sermons;
+export default async function Sermons() {
+  const [sermons, live] = await Promise.all([getSermons(12), getLiveStatus()]);
+  const isLive = live.isLive && live.videoId;
 
   return (
     <>
-      <PageHero
-        eyebrow="Preach Christ"
-        title="Sermons"
-        lead="We work straight through a book of the Bible, a passage at a time. Nothing skipped, nothing softened."
-      />
-
-      {/* The series, as they brand it */}
-      <section className="border-b border-rule bg-stone-2">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-6 px-5 py-10 sm:px-6">
-          <div>
-            <p className="carved text-[0.58rem] text-gold">Current series</p>
-            <h2 className="display mt-3 text-3xl text-paper sm:text-4xl">The Gospel of Mark</h2>
+      {isLive ? (
+        <section className="stone-ground border-b border-gold/25">
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20">
+            <p className="carved flex items-center gap-3 text-[0.62rem] text-gold">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
+              </span>
+              Live now
+            </p>
+            <h1 className="display mt-5 text-[2.5rem] text-paper sm:text-6xl">Join the service in progress.</h1>
+            <p className="mt-5 max-w-2xl text-lg text-paper/70">
+              Watch LivingStone’s worship service here. Recent messages remain available below when the service ends.
+            </p>
+            <div className="mt-9 aspect-video overflow-hidden border border-white/10 bg-black shadow-2xl">
+              <iframe
+                src={`https://www.youtube.com/embed/${live.videoId}?autoplay=1&rel=0`}
+                title={`${church.name} livestream`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            </div>
           </div>
-          <p className="carved text-[0.68rem] text-gold-light">Servant · Savior · Sovereign</p>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <PageHero
+          eyebrow="Preach Christ"
+          title="Sermons & Livestream"
+          lead="Watch the latest messages from LivingStone. When a service is live on YouTube, it will play right here on the church website."
+        />
+      )}
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-6 sm:py-24">
-          <article className="border border-rule bg-paper p-9 sm:p-12" data-reveal="0">
-            <p className="carved text-[0.58rem] text-maroon">Most recent</p>
-            <p className="time mt-6 text-sm tracking-wide text-gold">{latest.ref}</p>
-            <h2 className="display mt-2 text-4xl text-ink sm:text-5xl">{latest.title}</h2>
-            <p className="time mt-3 text-sm text-muted">{latest.display}</p>
-            <p className="mt-6 max-w-xl text-muted">{latest.note}</p>
+      {!isLive ? (
+        <section className="border-b border-rule bg-stone-2 text-paper">
+          <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="carved text-[0.58rem] text-gold">Next worship service</p>
+              <h2 className="display mt-3 text-3xl sm:text-4xl">Sunday at 10:45 am</h2>
+              <p className="mt-3 max-w-xl text-paper/65">
+                The livestream is not active right now. Come back when the church goes live, or choose a recent sermon below.
+              </p>
+            </div>
             <a
               href={church.youtube}
-              className="carved mt-9 inline-block bg-stone px-7 py-3.5 text-[0.62rem] text-paper transition-colors hover:bg-maroon"
+              target="_blank"
+              rel="noreferrer"
+              className="carved shrink-0 border border-gold px-6 py-3.5 text-center text-[0.6rem] text-gold transition-colors hover:bg-gold hover:text-stone"
             >
-              Watch on YouTube
+              Open YouTube
             </a>
-          </article>
+          </div>
+        </section>
+      ) : null}
 
-          <ul className="mt-px divide-y divide-rule border-x border-b border-rule">
-            {rest.map((s, i) => (
-              <li key={s.ref} data-reveal={String(i + 1)}>
-                <a
-                  href={church.youtube}
-                  className="group flex flex-col gap-1 p-7 transition-colors hover:bg-stone sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-6"
-                >
-                  <span className="time shrink-0 text-[0.72rem] tracking-wide text-gold sm:w-28">{s.ref}</span>
-                  <span className="display flex-1 text-2xl text-ink transition-colors group-hover:text-paper">
-                    {s.title}
-                  </span>
-                  <span className="time shrink-0 text-xs text-muted transition-colors group-hover:text-paper/60">
-                    {s.display}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-14 border-l-2 border-gold bg-paper py-2 pl-6" data-reveal="0">
-            <p className="text-muted">
-              Every message is recorded and posted after the service. The back catalogue — including the
-              earlier weeks of Mark and the series on Psalm 2,{" "}
-              <span className="text-ink">“The Lord Reigns”</span> — is on our YouTube channel.
-            </p>
-            <p className="mt-4">
-              <a href={church.youtube} className="link-gold text-maroon">
-                All our videos on YouTube
-              </a>
+      <section className="bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="carved text-[0.58rem] text-maroon">From the pulpit</p>
+              <h2 className="display mt-3 text-4xl text-ink sm:text-5xl">Recent messages</h2>
+            </div>
+            <p className="max-w-md text-muted">
+              New sermons appear here automatically after they are posted to LivingStone’s official channel.
             </p>
           </div>
 
-          <div className="mt-16 text-center" data-reveal="0">
+          {sermons.length ? (
+            <SermonLibrary sermons={sermons} />
+          ) : (
+            <div className="border border-rule p-10 text-center">
+              <h2 className="display text-3xl text-ink">Messages are loading soon.</h2>
+              <p className="mt-4 text-muted">
+                If YouTube is temporarily unavailable, the full sermon archive is still on the church’s channel.
+              </p>
+              <a href={church.youtube} className="link-gold mt-5 inline-block text-maroon">
+                Open LivingStone on YouTube
+              </a>
+            </div>
+          )}
+
+          <div className="mt-16 border-l-2 border-gold py-2 pl-6" data-reveal="0">
             <h2 className="display text-3xl text-ink">Better than listening: be here.</h2>
-            <p className="mx-auto mt-4 max-w-lg text-muted">
-              Sunday School at 9:30, worship at 10:45, every Sunday on New Dennison Road.
+            <p className="mt-4 max-w-xl text-muted">
+              Sunday School begins at 9:30 am and worship at 10:45 am, every Sunday on New Dennison Road.
             </p>
-            <VisitButton
-              className="carved mt-7 inline-block border border-stone px-7 py-3.5 text-[0.62rem] text-stone transition-colors hover:bg-stone hover:text-paper"
-            >
-              Plan a visit
-            </VisitButton>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <VisitButton className="carved border border-stone px-6 py-3.5 text-[0.6rem] text-stone transition-colors hover:bg-stone hover:text-paper">
+                Plan a visit
+              </VisitButton>
+              <Link
+                href="/gospel"
+                className="carved border border-gold px-6 py-3.5 text-[0.6rem] text-maroon transition-colors hover:bg-gold hover:text-stone"
+              >
+                What is the Gospel?
+              </Link>
+            </div>
           </div>
         </div>
       </section>
