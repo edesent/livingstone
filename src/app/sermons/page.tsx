@@ -62,10 +62,10 @@ export default function Sermons() {
             <p className="time mt-3 text-sm text-muted">{latest.display}</p>
             <p className="mt-6 max-w-xl text-muted">{latest.note}</p>
             <a
-              href={church.facebook}
+              href={church.youtube}
               className="carved mt-9 inline-block bg-stone px-7 py-3.5 text-[0.62rem] text-paper transition-colors hover:bg-maroon"
             >
-              Watch on Facebook
+              Watch on YouTube
             </a>
           </article>
 
@@ -73,7 +73,7 @@ export default function Sermons() {
             {rest.map((s, i) => (
               <li key={s.ref} data-reveal={String(i + 1)}>
                 <a
-                  href={church.facebook}
+                  href={church.youtube}
                   className="group flex flex-col gap-1 p-7 transition-colors hover:bg-stone sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-6"
                 >
                   <span className="time shrink-0 text-[0.72rem] tracking-wide text-gold sm:w-28">{s.ref}</span>
@@ -92,12 +92,11 @@ export default function Sermons() {
             <p className="text-muted">
               Every message is recorded and posted after the service. The back catalogue — including the
               earlier weeks of Mark and the series on Psalm 2,{" "}
-              <span className="text-ink">“The Lord Reigns”</span> — is on our Facebook page and our YouTube
-              channel.
+              <span className="text-ink">“The Lord Reigns”</span> — is on our YouTube channel.
             </p>
             <p className="mt-4">
-              <a href={church.facebook} className="link-gold text-maroon">
-                All our videos on Facebook
+              <a href={church.youtube} className="link-gold text-maroon">
+                All our videos on YouTube
               </a>
             </p>
           </div>

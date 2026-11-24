@@ -41,9 +41,8 @@ export const church = {
   phoneB64: "OTI4ODUzMjA1Nw==",
   mapsUrl: "https://www.google.com/maps?q=16443+New+Dennison+Rd,+Marion,+IL+62959",
   facebook: "https://www.facebook.com/p/LivingStone-Community-Church-100064700949455/",
-  // They post sermons to YouTube but we could not confirm the channel URL. Left blank
-  // on purpose: an empty string hides every "watch" link rather than sending people wrong.
-  youtube: "",
+  // Confirmed by Pastor Matt on 23 Nov 2026.
+  youtube: "https://www.youtube.com/@livingstonecommunitychurch618",
 };
 
 export const pastor = {
