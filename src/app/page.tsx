@@ -102,6 +102,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ——— Our name, our identity: living stones in Christ ——— */}
+      <section className="stone-ground border-y border-gold/20">
+        <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-6 sm:py-20" data-reveal="0">
+          <p className="carved text-[0.6rem] tracking-[0.22em] text-gold">Our name · Our foundation</p>
+          <h2 className="display mt-5 text-3xl leading-tight text-paper sm:text-4xl">
+            Living Stones, Built Upon Christ
+          </h2>
+          <blockquote className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-paper/85 sm:text-xl">
+            “As you come to Him, a Living Stone rejected by men but in the sight of God chosen and precious,
+            you yourselves like living stones are being built up as a spiritual house, to be a holy priesthood,
+            to offer spiritual sacrifices acceptable to God through Jesus Christ.”
+          </blockquote>
+          <p className="carved mt-7 text-[0.62rem] tracking-[0.16em] text-gold-light">1 Peter 2:4–5 · ESV</p>
+        </div>
+      </section>
+
       {/* ——— The ring, opened out ——— */}
       <section className="bg-paper">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
